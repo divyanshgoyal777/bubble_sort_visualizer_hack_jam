@@ -22,7 +22,8 @@ const setup = () => {
 
     const sounds = {};
     sounds.buttonClickSound = r.LoadSound("./sound/button.wav");
-    sounds.swapSound = r.LoadSound("/Users/divyanshgoyal/workspace/projects/bubble_sort_visualizer/sound/swap.wav");
+    sounds.swapSound = r.LoadSound("./sound/swap.wav");
+    sounds.completeSound = r.LoadSound("./sound/complete.wav");
 
     return { screen, data, gap, buttons, step, sounds };
 };

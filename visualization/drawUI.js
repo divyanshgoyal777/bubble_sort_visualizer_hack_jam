@@ -30,6 +30,9 @@ const drawAction = (step, data, world) => {
         if (currentStep < bubbleSortLength - 1 && data.bubbleSort[currentStep + 1].action === "swap") {
             r.PlaySound(world.sounds.swapSound);
         }
+        if (currentStep === bubbleSortLength - 1) {
+            r.PlaySound(world.sounds.completeSound);
+        }
     }
 };
 
