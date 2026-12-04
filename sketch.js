@@ -18,13 +18,18 @@ const setup = () => {
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.width, screen.height, screen.title);
     r.SetTargetFPS(60);
+    r.InitAudioDevice();
 
-    return { screen, data, gap, buttons, step };
+    const sounds = {};
+    sounds.buttonClickSound = r.LoadSound("./sound/button.wav");
+    sounds.swapSound = r.LoadSound("/Users/divyanshgoyal/workspace/projects/bubble_sort_visualizer/sound/swap.wav");
+
+    return { screen, data, gap, buttons, step, sounds };
 };
 
 const update = (world) => {
     getInput(world);
-    handleMouseClick(world.buttons, world.step);
+    handleMouseClick(world.buttons, world.step, world.sounds);
     handleMouseHover(world.buttons, world.step);
 };
 

@@ -23,9 +23,13 @@ const drawLabels = () => {
 };
 
 const drawAction = (step, data, world) => {
-    if (step.bubbleSortLength > 0) {
-        r.DrawText(`Action: ${data.bubbleSort[step.currentStep].action}`, 10, 10, 30, r.BLACK);
+    const { bubbleSortLength, currentStep } = step;
+    if (bubbleSortLength > 0) {
         drawGraph(world);
+        r.DrawText(`Action: ${data.bubbleSort[currentStep].action}`, 10, 10, 30, r.BLACK);
+        if (currentStep < bubbleSortLength - 1 && data.bubbleSort[currentStep + 1].action === "swap") {
+            r.PlaySound(world.sounds.swapSound);
+        }
     }
 };
 

@@ -57,14 +57,16 @@ const handleMouseHover = (buttons) => {
     }
 };
 
-const handleMouseClick = function (buttons, step) {
+const handleMouseClick = function (buttons, step, { buttonClickSound }) {
     const mouse = r.GetMousePosition();
 
     if (!r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) return;
     if (isMouseInside(buttons.prev, mouse)) {
+        r.PlaySound(buttonClickSound);
         performPrev(step);
     }
     else if (isMouseInside(buttons.next, mouse)) {
+        r.PlaySound(buttonClickSound);
         performNext(step);
     }
 };
