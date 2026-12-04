@@ -1,4 +1,5 @@
 const r = require("raylib");
+const { getBubbleSortData } = require("./bubbleSort");
 
 const getValidateInput = (input) => {
     const splitOnCommas = input.split(",");
@@ -29,6 +30,7 @@ const getInput = (world) => {
         case (key === r.KEY_ENTER):
             console.log("enter");
             data.validateInput = getValidateInput(data.input);
+            data.bubbleSort = getBubbleSortData(data.validateInput);
             break;
     }
 };

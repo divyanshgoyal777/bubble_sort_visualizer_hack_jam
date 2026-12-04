@@ -7,7 +7,7 @@ const running = () => {
 
 const setup = () => {
     const screen = { width: 600, height: 400, fps: 60 };
-    const data = { input: "", validateInput: [] };
+    const data = { input: "", validateInput: [], bubbleSort: [] };
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.width, screen.height, "Bubble Sort Visualizer");
