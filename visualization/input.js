@@ -1,22 +1,15 @@
 const r = require("raylib");
-const { getBubbleSortData } = require("./bubbleSort");
+const { getBubbleSortedData } = require("./bubbleSort");
 
-const getValidateInput = (input) => {
-    const splitOnCommas = input.split(",");
-    const getNumbers = splitOnCommas.filter((s) => s.trim() !== "");
-    const convertToNum = getNumbers.map((s) => Number(s));
-
-    return convertToNum;
-};
+const getValidateInput = (input) => input.split(",").filter((s) => s.trim() !== "").map((s) => Number(s));
 
 const getInput = (world) => {
-    const { data } = world;
+    const { data, step } = world;
     const key = r.GetKeyPressed();
 
     switch (true) {
         case (key >= r.KEY_ZERO && key <= r.KEY_NINE):
-            digit = String(Math.abs(key - r.KEY_ZERO));
-            data.input += digit;
+            data.input += String(Math.abs(key - r.KEY_ZERO));
             break;
 
         case (key === r.KEY_COMMA):
@@ -28,13 +21,52 @@ const getInput = (world) => {
             break;
 
         case (key === r.KEY_ENTER):
-            console.log("enter");
             data.validateInput = getValidateInput(data.input);
-            data.bubbleSort = getBubbleSortData(data.validateInput);
+            data.bubbleSort = getBubbleSortedData(data.validateInput);
+            step.bubbleSortLength = data.bubbleSort.length - 1;
             break;
     }
 };
 
-module.exports = {
-    getValidateInput, getInput,
+const isMouseInside = (button, mouse) => {
+    return mouse.x >= button.x
+        && mouse.x <= button.x + button.width
+        && mouse.y >= button.y
+        && mouse.y <= button.y + button.height;
 };
+
+const performPrev = (step) => {
+    if (step.currentStep > 0) step.currentStep = step.currentStep - 1;
+};
+
+const performNext = (step) => {
+    if (step.currentStep < step.bubbleSortLength) step.currentStep = step.currentStep + 1;
+};
+
+const handleMouseHover = (buttons) => {
+    const mouse = r.GetMousePosition();
+
+    if (isMouseInside(buttons.prev, mouse)) {
+        r.SetMouseCursor(r.MOUSE_CURSOR_POINTING_HAND);
+    }
+    else if (isMouseInside(buttons.next, mouse)) {
+        r.SetMouseCursor(r.MOUSE_CURSOR_POINTING_HAND);
+    }
+    else {
+        r.SetMouseCursor(r.MOUSE_CURSOR_DEFAULT);
+    }
+};
+
+const handleMouseClick = function (buttons, step) {
+    const mouse = r.GetMousePosition();
+
+    if (!r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) return;
+    if (isMouseInside(buttons.prev, mouse)) {
+        performPrev(step);
+    }
+    else if (isMouseInside(buttons.next, mouse)) {
+        performNext(step);
+    }
+};
+
+module.exports = { getValidateInput, getInput, handleMouseHover, handleMouseClick };
