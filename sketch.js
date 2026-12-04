@@ -1,19 +1,33 @@
 const r = require("raylib");
+const { getInput } = require("./visualization/input");
 
 const running = () => {
     return !r.WindowShouldClose();
 };
 
 const setup = () => {
-    // prepare the sketch
+    const screen = { width: 600, height: 400, fps: 60 };
+    const data = { input: "", validateInput: [] };
+
+    r.SetTraceLogLevel(r.LOG_NONE);
+    r.InitWindow(screen.width, screen.height, "Bubble Sort Visualizer");
+    r.SetTargetFPS(60);
+
+    return { screen, data };
 };
 
-const update = () => {
-    // change the state
+const update = (world) => {
+    getInput(world);
 };
 
-const draw = () => {
-    // draw the current state
+const draw = (world) => {
+    r.BeginDrawing();
+    r.ClearBackground(r.WHITE);
+
+    r.DrawText(world.data.input, 100, 100, 30, r.BLACK);
+    r.DrawText(`[${world.data.validateInput}]`, 100, 200, 30, r.BLACK);
+
+    r.EndDrawing();
 };
 
 const teardown = () => {
